@@ -83,7 +83,7 @@ class KSAnnotationJavaImpl private constructor(private val psi: PsiAnnotation, o
                 val calculatedValue: Any? = if (value is PsiArrayInitializerMemberValue) {
                     value.initializers.map {
                         calcValue(it)
-                    }
+                    }.toTypedArray()
                 } else {
                     calcValue(it.value)
                 }
@@ -121,7 +121,7 @@ class KSAnnotationJavaImpl private constructor(private val psi: PsiAnnotation, o
                                     val calculatedValue: Any? = if (value is PsiArrayInitializerMemberValue) {
                                         value.initializers.map {
                                             calcValue(it)
-                                        }
+                                        }.toTypedArray()
                                     } else {
                                         calcValue(value)
                                     }

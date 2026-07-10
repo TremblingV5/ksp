@@ -731,7 +731,7 @@ internal inline fun <reified T : KSNode> KSNode.findParentOfType(): KSNode? {
 }
 
 internal fun KaAnnotationValue.toValue(parent: KSNode? = null, origin: Origin? = null): Any? = when (this) {
-    is KaAnnotationValue.ArrayValue -> this.values.map { it.toValue(parent, origin) }
+    is KaAnnotationValue.ArrayValue -> this.values.map { it.toValue(parent, origin) }.toTypedArray()
     is KaAnnotationValue.NestedAnnotationValue -> KSAnnotationResolvedImpl.getCached(this.annotation, parent, origin)
     // TODO: Enum entry should return a type, use declaration as a placeholder.
     is KaAnnotationValue.EnumEntryValue -> this.callableId?.classId?.let { classId ->
