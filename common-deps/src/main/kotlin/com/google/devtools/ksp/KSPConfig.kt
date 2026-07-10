@@ -51,6 +51,7 @@ abstract class KSPConfig(
     val allWarningsAsErrors: Boolean,
     val mapAnnotationArgumentsInJava: Boolean,
     val experimentalPsiResolution: Boolean,
+    val progressiveMode: Boolean,
 ) : Serializable {
     abstract class Builder {
         lateinit var moduleName: String
@@ -81,6 +82,7 @@ abstract class KSPConfig(
         var allWarningsAsErrors: Boolean = false
         var mapAnnotationArgumentsInJava: Boolean = false
         var experimentalPsiResolution: Boolean = false
+        var progressiveMode: Boolean = false
     }
 }
 
@@ -118,6 +120,7 @@ class KSPJvmConfig(
     allWarningsAsErrors: Boolean,
     mapAnnotationArgumentsInJava: Boolean,
     experimentalPsiResolution: Boolean,
+    progressiveMode: Boolean,
 ) : KSPConfig(
     moduleName,
     sourceRoots,
@@ -147,6 +150,7 @@ class KSPJvmConfig(
     allWarningsAsErrors,
     mapAnnotationArgumentsInJava,
     experimentalPsiResolution,
+    progressiveMode,
 ) {
     @KSPArgParserGen(name = "kspJvmArgParser")
     class Builder : KSPConfig.Builder(), Serializable {
@@ -190,7 +194,8 @@ class KSPJvmConfig(
 
                 allWarningsAsErrors,
                 mapAnnotationArgumentsInJava,
-                experimentalPsiResolution
+                experimentalPsiResolution,
+                progressiveMode
             )
         }
     }
@@ -226,6 +231,7 @@ class KSPNativeConfig(
     allWarningsAsErrors: Boolean,
     mapAnnotationArgumentsInJava: Boolean,
     experimentalPsiResolution: Boolean,
+    progressiveMode: Boolean,
 ) : KSPConfig(
     moduleName,
     sourceRoots,
@@ -255,6 +261,7 @@ class KSPNativeConfig(
     allWarningsAsErrors,
     mapAnnotationArgumentsInJava,
     experimentalPsiResolution,
+    progressiveMode,
 ) {
     @KSPArgParserGen(name = "kspNativeArgParser")
     class Builder : KSPConfig.Builder(), Serializable {
@@ -289,7 +296,8 @@ class KSPNativeConfig(
 
                 allWarningsAsErrors,
                 mapAnnotationArgumentsInJava,
-                experimentalPsiResolution
+                experimentalPsiResolution,
+                progressiveMode
             )
         }
     }
@@ -325,6 +333,7 @@ class KSPJsConfig(
     allWarningsAsErrors: Boolean,
     mapAnnotationArgumentsInJava: Boolean,
     experimentalPsiResolution: Boolean,
+    progressiveMode: Boolean,
 ) : KSPConfig(
     moduleName,
     sourceRoots,
@@ -354,6 +363,7 @@ class KSPJsConfig(
     allWarningsAsErrors,
     mapAnnotationArgumentsInJava,
     experimentalPsiResolution,
+    progressiveMode,
 ) {
     @KSPArgParserGen(name = "kspJsArgParser")
     class Builder : KSPConfig.Builder(), Serializable {
@@ -388,7 +398,8 @@ class KSPJsConfig(
 
                 allWarningsAsErrors,
                 mapAnnotationArgumentsInJava,
-                experimentalPsiResolution
+                experimentalPsiResolution,
+                progressiveMode
             )
         }
     }
@@ -429,6 +440,7 @@ class KSPCommonConfig(
     allWarningsAsErrors: Boolean,
     mapAnnotationArgumentsInJava: Boolean,
     experimentalPsiResolution: Boolean,
+    progressiveMode: Boolean,
 ) : KSPConfig(
     moduleName,
     sourceRoots,
@@ -458,6 +470,7 @@ class KSPCommonConfig(
     allWarningsAsErrors,
     mapAnnotationArgumentsInJava,
     experimentalPsiResolution,
+    progressiveMode,
 ) {
     @KSPArgParserGen(name = "kspCommonArgParser")
     class Builder : KSPConfig.Builder(), Serializable {
@@ -492,7 +505,8 @@ class KSPCommonConfig(
 
                 allWarningsAsErrors,
                 mapAnnotationArgumentsInJava,
-                experimentalPsiResolution
+                experimentalPsiResolution,
+                progressiveMode
             )
         }
     }

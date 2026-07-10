@@ -312,6 +312,12 @@ abstract class KspAATask @Inject constructor(
                         }
                     )
 
+                    cfg.progressiveMode.set(
+                        compileTask.flatMap { task ->
+                            task.compilerOptions.progressiveMode
+                        }
+                    )
+
                     cfg.projectBaseDir.set(project.layout.projectDirectory)
                     cfg.cachesDir.set(KspGradleSubplugin.getKspCachesDir(project, sourceSetName, target))
                     cfg.outputBaseDir.set(KspGradleSubplugin.getKspOutputDir(project, sourceSetName, target))
@@ -593,6 +599,9 @@ abstract class KspGradleConfig @Inject constructor() {
     @get:Input
     abstract val experimentalPsiResolution: Property<Boolean>
 
+    @get:Input
+    abstract val progressiveMode: Property<Boolean>
+
     @get:PathSensitive(PathSensitivity.NONE)
     @get:Incremental
     @get:IgnoreEmptyDirectories
@@ -704,6 +713,7 @@ abstract class KspAAWorkerAction : WorkAction<KspAAWorkParameter> {
             incremental = gradleCfg.incremental.get()
             incrementalLog = gradleCfg.incrementalLog.get()
             experimentalPsiResolution = gradleCfg.experimentalPsiResolution.get()
+            progressiveMode = gradleCfg.progressiveMode.get()
 
             modifiedSources = parameters.modifiedSources
             removedSources = parameters.removedSources

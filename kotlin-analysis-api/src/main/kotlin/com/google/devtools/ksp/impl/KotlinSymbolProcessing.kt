@@ -227,7 +227,8 @@ class KotlinSymbolProcessing(
                     specificFeatures = mapOf(
                         LanguageFeature.AnnotationDefaultTargetMigrationWarning to LanguageFeature.State.ENABLED,
                         LanguageFeature.PropertyParamAnnotationDefaultTargetMode to LanguageFeature.State.ENABLED
-                    )
+                    ),
+                    progressiveMode = kspConfig.progressiveMode
                 )
 
                 this.platform = platform
