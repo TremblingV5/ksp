@@ -232,7 +232,7 @@ internal fun KaPropertySymbol.toModifiers(): Set<Modifier> {
 internal fun KSAnnotation.isValidOnProperty(): Boolean =
     annotationType.resolve().declaration.annotations.none { metaAnnotation ->
         metaAnnotation.annotationType.resolve().declaration.qualifiedName?.asString() == "kotlin.annotation.Target" &&
-            (metaAnnotation.arguments.singleOrNull()?.value as? ArrayList<*>)?.none {
+            (metaAnnotation.arguments.singleOrNull()?.value as? Array<*>)?.none {
             (it as? KSClassDeclaration)?.qualifiedName?.asString() == "kotlin.annotation.AnnotationTarget.PROPERTY"
         } ?: false
     }

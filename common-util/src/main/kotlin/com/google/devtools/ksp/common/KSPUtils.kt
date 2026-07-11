@@ -33,6 +33,6 @@ fun extractThrowsAnnotation(annotated: KSAnnotated): Sequence<KSType> {
             } ?: false
         }?.arguments
         ?.singleOrNull()
-        ?.let { it.value as? ArrayList<KSType> }
+        ?.let { it.value as? Array<*> }?.filterIsInstance<KSType>()
         ?.asSequence() ?: emptySequence()
 }
