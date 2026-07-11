@@ -125,4 +125,14 @@ subprojects {
         isPreserveFileTimestamps = false
         isReproducibleFileOrder = true
     }
+
+    // Enable Kotlin progressive mode to detect usage of deprecated APIs
+    // that may be removed in future Kotlin releases.
+    pluginManager.withPlugin("org.jetbrains.kotlin.jvm") {
+        configure<KotlinJvmProjectExtension> {
+            languageSettings {
+                progressiveMode = true
+            }
+        }
+    }
 }
