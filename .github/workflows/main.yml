@@ -16,9 +16,9 @@ jobs:
       fail-fast: false
       matrix:
         os: [ ubuntu-latest, macos-latest, windows-latest ]
-        test-suite: [ api-check, unit-test, integration-test-primary, integration-test-secondary, integration-test-agp, gradle-check ]
+        test-suite: [ api-check, unit-test, integration-test-primary, integration-test-secondary-1, integration-test-secondary-2, integration-test-secondary-3, integration-test-secondary-4, integration-test-agp, gradle-check ]
     runs-on: ${{ matrix.os }}
-    continue-on-error: ${{ matrix.test-suite == 'integration-test-secondary' || matrix.test-suite == 'integration-test-agp' }}
+    continue-on-error: ${{ startsWith(matrix.test-suite, 'integration-test-secondary') || matrix.test-suite == 'integration-test-agp' }}
     defaults:
       run:
         shell: bash
@@ -82,9 +82,12 @@ jobs:
       if: matrix.test-suite == 'integration-test-primary'
       run: ./gradlew :integration-tests:primaryTest --stacktrace --info --max-workers=1 --no-parallel -Dorg.gradle.vfs.watch=false -Dorg.gradle.jvmargs="-Xmx20248m -Dkotlin.daemon.jvm.options=-Xmx2048m"
 
-    - name: Run secondary integration tests
-      if: matrix.test-suite == 'integration-test-secondary'
-      run: ./gradlew :integration-tests:secondaryTest --stacktrace --info --max-workers=1 --no-parallel -Dorg.gradle.vfs.watch=false -Dorg.gradle.jvmargs="-Xmx20248m -Dkotlin.daemon.jvm.options=-Xmx2048m"
+    - name: Run secondary integration tests (sharded)
+      if: startsWith(matrix.test-suite, 'integration-test-secondary-')
+      run: |
+        TEST_SUITE="${{ matrix.test-suite }}"
+        SHARD="${TEST_SUITE#integration-test-secondary-}"
+        ./gradlew ":integration-tests:secondaryTestShard$((SHARD - 1))" --stacktrace --info --max-workers=1 --no-parallel -Dorg.gradle.vfs.watch=false -Dorg.gradle.jvmargs="-Xmx20248m -Dkotlin.daemon.jvm.options=-Xmx2048m"
 
     - name: Run agp integration tests
       if: matrix.test-suite == 'integration-test-agp'

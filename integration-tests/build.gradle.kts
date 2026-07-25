@@ -64,6 +64,54 @@ val secondaryTest by tasks.registering(Test::class) {
     configureCommonSettings()
 }
 
+// Partition the secondary integration tests into shards so they can run as
+// parallel CI jobs (see issue #3060). The secondary suite takes close to an
+// hour when executed sequentially; splitting it into N shards lets the CI
+// matrix run them concurrently and cuts wall-clock time roughly by N.
+// Override the shard count with `-Pksp.secondary.shardCount=N`.
+val secondaryShardCount = (findProperty("ksp.secondary.shardCount") as String? ?: "4").toInt()
+
+// Keep this list in sync with the test classes under
+// src/test/kotlin/com/google/devtools/ksp/test/secondary/. New secondary test
+// classes must be appended here so that they are picked up by a shard.
+val secondaryTestClasses = listOf(
+    "AndroidBuiltInKotlinIT",
+    "AndroidDataBindingBuiltInKotlinIT",
+    "AndroidDataBindingIT",
+    "AndroidIT",
+    "AndroidViewBindingIT",
+    "GeneratedSrcsIncIT",
+    "GetSealedSubclassesIncIT",
+    "HmppIT",
+    "KAPT3IT",
+    "KSPCmdLineOptionsIT",
+    "KaptKspTest",
+    "KotlinConstsInJavaIT",
+    "LegacyKaptKspIT",
+    "OnErrorIT",
+)
+
+// Register one Gradle task per shard. Test classes are distributed round-robin
+// (by index modulo shard count) so the load is balanced across shards. Each
+// shard task reuses the common settings and runs sequentially to avoid races
+// when downloading SDKs with old AGPs.
+(0 until secondaryShardCount).forEach { shardIndex ->
+    tasks.register<Test>("secondaryTestShard$shardIndex") {
+        description = "Runs shard $shardIndex of $secondaryShardCount of the secondary integration tests"
+        group = "verification"
+        secondaryTestClasses.forEachIndexed { index, testClass ->
+            if (index % secondaryShardCount == shardIndex) {
+                include("com/google/devtools/ksp/test/secondary/${testClass}*.class")
+            }
+        }
+        // Set maxParallelForks to 1 to avoid race conditions when downloading SDKs with old AGPs
+        maxParallelForks = 1
+        testClassesDirs = sourceSets["test"].output.classesDirs
+        classpath = sourceSets["test"].runtimeClasspath
+        configureCommonSettings()
+    }
+}
+
 // Create a new test task for the secondary package
 val agpTest by tasks.registering(Test::class) {
     description = "Runs integration tests in the agp package"
